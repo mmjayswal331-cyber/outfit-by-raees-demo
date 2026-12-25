@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Outfit By Raees{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="topline">THE ART OF DRESSING WELL · MOTIHARI</div>
+<header class="header"><a class="logo" href="{{ url_for('home') }}">OUTFIT <span>BY RAEES</span></a>
+<nav><a href="{{ url_for('home') }}">Home</a><a href="{{ url_for('shop') }}">Shop</a><a href="{{ url_for('about') }}">About</a><a href="{{ url_for('contact') }}">Contact</a><a href="{{ url_for('cart') }}">Bag</a></nav></header>
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="messages">{% for category,message in messages %}<p class="{{ category }}">{{ message }}</p>{% endfor %}</div>{% endif %}{% endwith %}
+<main>{% block content %}{% endblock %}</main>
+<footer><div><b>OUTFIT BY RAEES</b><p>Definition of Premium Quality Men's Wear.</p></div><div><p>{{ shop_address }}</p><p>{{ shop_phone }}</p><a href="https://wa.me/{{ whatsapp }}?text=Hello%20Outfit%20By%20Raees">Chat on WhatsApp</a></div><small>© {{ 2026 }} Outfit By Raees. All rights reserved.</small></footer>
+<a class="wa" href="https://wa.me/{{ whatsapp }}?text=Hello%20Outfit%20By%20Raees" aria-label="WhatsApp">WhatsApp</a>
+</body></html>

@@ -1,0 +1,75 @@
+ 
+{% extends "base.html" %}
+{% block title %}Outfit By Raees | Premium Men's Wear{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">THE ART OF DRESSING WELL</p>
+        <h1>Beyond Fashion.<br><i>A Personal Statement.</i></h1>
+        <p>Definition of Premium Quality Men's Wear.</p>
+        <p>Style ho global, swag ho local!</p>
+        <a class="btn" href="{{ url_for('shop') }}">EXPLORE COLLECTION</a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">CURATED FOR YOU</p>
+            <h2>Discover Our Collection</h2>
+        </div>
+        <a href="{{ url_for('shop') }}">View All Products →</a>
+    </div>
+
+    <div class="products">
+        {% for p in products[:8] %}
+        <a class="product" href="{{ url_for('product_detail', product_id=p.id) }}">
+            <div class="product-img">
+                {% if p.image %}
+                <img src="{{ url_for('static', filename='uploads/' ~ p.image) }}" alt="{{ p.name }}">
+                {% else %}
+                <div class="placeholder">OUTFIT BY RAEES</div>
+                {% endif %}
+            </div>
+            <div class="product-meta">
+                <span>{{ p.category }}</span>
+                <b>{{ p.name }}</b>
+                <strong>₹{{ '%.0f'|format(p.price) }}</strong>
+            </div>
+        </a>
+        {% else %}
+        <p class="empty">Our collection is being prepared. Visit us soon!</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="statement">
+    <p class="eyebrow">OUR PHILOSOPHY</p>
+    <h2>Your Style. Your Statement.</h2>
+    <p>Thoughtful everyday fashion, selected for the way you live.</p>
+    <a class="btn light" href="{{ url_for('about') }}">DISCOVER OUR STORY</a>
+</section>
+
+<section class="section store-information">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">VISIT OUR STORE</p>
+            <h2>Experience Outfit By Raees</h2>
+        </div>
+    </div>
+
+    <p><strong>Store:</strong> Outfit By Raees</p>
+    <p><strong>Owner:</strong> Raees Ahmed</p>
+    <p><strong>Address:</strong> Meena Bazar, Urdu Library Road, Hasina Gali, near Gandhi Chowk, Rajendra Nagar, Motihari, Bihar 845401, India.</p>
+    <p><strong>Opening Hours:</strong> Every day, 9:00 AM – 10:00 PM</p>
+    <p><strong>Phone:</strong> +91 96318 82009</p>
+
+    <div class="store-actions">
+        <a class="btn" href="https://wa.me/919631882009?text=Hello%20Outfit%20By%20Raees%2C%20I%20would%20like%20to%20know%20more." target="_blank" rel="noopener">CONTACT US ON WHATSAPP</a>
+        <a class="btn light" href="https://www.instagram.com/outfit_by_raees/" target="_blank" rel="noopener">FOLLOW ON INSTAGRAM</a>
+    </div>
+</section>
+
+{% endblock %}
